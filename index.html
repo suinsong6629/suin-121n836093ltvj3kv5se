@@ -242,9 +242,9 @@
         .report-table th.rp-sub { height: 28px; background: var(--is); color: #4f5a6e; font-size: 12px; font-weight: 500; }
         .rp-chip { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--it); color: var(--ik); font-size: 13px; font-weight: 700; }
         .rp-chip i { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ic); }
-        /* 테두리: 기존 표와 동일 (얇은 선 1px 연한 회색 / 굵은 선 2px 진한 회색) */
-        .report-table th.report-group-start, .report-table td.report-group-start { border-left: 2px solid rgba(60,60,60,0.35); }
-        .report-table tr.report-hr-strong > * { border-top: 2px solid rgba(60,60,60,0.35); }
+        /* 테두리: 전부 얇은 선(1px). 담당자 행의 보험사 사이 세로선만 색을 조금 더 진하게 */
+        .report-table td.report-group-start { border-left: 1px solid rgba(60,60,60,0.25); }
+        .report-table td.report-group-end:not(:last-child), .report-table td.report-row-label { border-right: 1px solid rgba(60,60,60,0.25); }
         /* 보험사별 테마 컬러 (톤 다운) */
         .rp-g0 { --ic: #9b8ee6; --it: #ebe8fa; --is: #f5f4fc; --ik: #5240b0; }
         .rp-g1 { --ic: #f5a050; --it: #fdecdc; --is: #fef6ee; --ik: #b3590a; }
@@ -1677,7 +1677,6 @@
             ${groups.map(g => `<th colspan="2" class="rp-grp ${insCls(g)} report-group-start" style="min-width:${DATA_COL_W * 2}px; width:${DATA_COL_W * 2}px;">${chip(g)}</th>`).join('')}
         `;
         const headRow2 = document.createElement('tr');
-        headRow2.className = 'report-hr-strong';
         headRow2.innerHTML = `
             <th class="rp-sub rp-g0 report-group-start" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">보험료</th><th class="rp-sub rp-g0" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">환산</th>
             ${groups.map(g => `<th class="rp-sub ${insCls(g)} report-group-start" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">보험료</th><th class="rp-sub ${insCls(g)}" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">환산</th>`).join('')}
@@ -1697,10 +1696,10 @@
                 cells.push(`<td class="${classes.join(' ')}" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">${f.text}</td>`);
             }
             pushCell(bucket.total.premium, ['report-group-total', 'report-group-start']);
-            pushCell(bucket.total.conv, ['report-group-total']);
+            pushCell(bucket.total.conv, ['report-group-total', 'report-group-end']);
             groups.forEach(g => {
                 pushCell(bucket.groups[g].premium, ['report-group-start']);
-                pushCell(bucket.groups[g].conv, []);
+                pushCell(bucket.groups[g].conv, ['report-group-end']);
             });
             return cells.join('');
         }
@@ -1710,7 +1709,7 @@
 
         reps.forEach((rep, idx) => {
             const rowToday = document.createElement('tr');
-            rowToday.className = 'rp-day' + (idx === 0 ? ' report-hr-strong' : '');
+            rowToday.className = 'rp-day';
             rowToday.innerHTML = `
                 <td class="report-rep-name" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">${escHtml(rep.name)}${rep.isCEO ? ' 👑' : ''}</td>
                 <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">당일</td>
@@ -1729,7 +1728,7 @@
         // 누계 (대표 제외 팀 합계) - 대표 포함 시에는 아래에 누계(전체) 행이 이어지므로 아랫선만 정리
         const grandNoB = (lastBlock === 'grand' || lastBlock === 'ceo');
         const grandToday = document.createElement('tr');
-        grandToday.className = 'report-grandtotal report-hr-strong';
+        grandToday.className = 'report-grandtotal';
         grandToday.innerHTML = `
             <td class="report-rep-name" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">누계</td>
             <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">당일</td>
@@ -1747,7 +1746,7 @@
         // 누계(전체): 대표 포함 체크 시에만 표시 - 대표를 포함한 전체(팀+대표) 합계
         if (includeCEO) {
             const ceoToday = document.createElement('tr');
-            ceoToday.className = 'report-grandtotal-ceo report-hr-strong';
+            ceoToday.className = 'report-grandtotal-ceo';
             ceoToday.innerHTML = `
                 <td class="report-rep-name" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">누계(전체)</td>
                 <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">당일</td>
