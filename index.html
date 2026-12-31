@@ -230,26 +230,55 @@
         .report-toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-sub); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
         .report-copy-btn { padding: 8px 14px; border-radius: 10px; border: none; background: var(--primary); color: #fff; cursor: pointer; font-weight: 700; font-size: 12px; }
         .report-copy-btn:hover { opacity: 0.9; }
-        .report-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(125,125,125,0.12); transition: opacity .2s ease; }
+        .report-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid #c3cad6; background: #fff; box-shadow: 0 1px 2px rgba(20,30,60,.04), 0 8px 24px rgba(20,30,60,.05); transition: opacity .2s ease; }
         .report-table-wrap.is-loading { opacity: 0.35; pointer-events: none; }
         .report-date-picker:disabled { opacity: 0.6; cursor: not-allowed; }
-        .report-table, .report-table * { font-family: 'Gowun Dodum', sans-serif !important; }
-        .report-table { border-collapse: collapse; font-size: 12px; white-space: nowrap; }
-        .report-table th, .report-table td { padding: 6px 10px; border: 1px solid rgba(125,125,125,0.1); text-align: right; }
-        .report-table th { background: #f2f2f2; color: var(--text-sub); font-weight: 700; text-align: center; font-size: 13px; }
-        .report-table th.report-group-total { background: #fde8ea; color: #b91c1c; }
-        .report-table td.report-group-total { background: #fdf6e3; }
-        .report-table th.report-group-hdr { background: #dcf3e2; }
-        .report-table td.report-rep-name { text-align: center; vertical-align: middle; font-weight: 700; font-size: 13px; }
-        .report-table th.report-group-start, .report-table td.report-group-start { border-left: 2px solid rgba(60,60,60,0.35); }
-        .report-table tr.report-hr-strong > * { border-top: 2px solid rgba(60,60,60,0.35); }
-        .report-table td.report-row-label { text-align: center; font-weight: 700; color: var(--text-sub); background: #fdf6e3; font-size: 13px; }
-        .report-table tr.report-cumulative td { font-weight: 800; }
-        .report-table tr.report-grandtotal td { background: #eef5fd; font-weight: 800; color: var(--primary); }
-        .report-table tr.report-grandtotal-ceo td { background: #fef3c7; font-weight: 800; color: #b45309; }
-        .report-table tr.report-row-alt { background: rgba(0,0,0,0.028); }
-        .report-table tr.report-row-alt td.report-row-label, .report-table tr.report-row-alt td.report-group-total { background: #f9ecc4; }
-        .report-table td.report-dash { color: rgba(125,125,125,0.4); }
+        .report-table, .report-table * { font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif !important; }
+        .report-table { --ln: #dde1e8; --ln2: #c3cad6; --ln3: #6f7a90; border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12.5px; white-space: nowrap; background: #fff; font-variant-numeric: tabular-nums; }
+        .report-table th, .report-table td { height: 30px; padding: 0 5px; border-left: 1px solid var(--ln); border-bottom: 1px solid var(--ln); text-align: right; color: #1f2937; }
+        /* 헤더 */
+        .report-table th { background: #fafbfc; color: #667085; font-weight: 500; text-align: center; font-size: 13px; }
+        .report-table th.rp-hn { border-bottom: 1px solid var(--ln2); }
+        .report-table thead th.rp-hn:first-child, .report-table td.report-rep-name { border-left: none; }
+        .report-table th.rp-grp { height: 38px; padding: 5px 6px 4px; border-top: 3px solid var(--ic); }
+        .report-table th.rp-sub { height: 28px; background: var(--is); color: #4f5a6e; font-size: 12px; font-weight: 500; border-bottom: 1px solid var(--ln2); }
+        .rp-chip { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--it); color: var(--ik); font-size: 13px; font-weight: 700; }
+        .rp-chip i { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ic); }
+        /* 보험사 구분선: 다른 테두리보다 진하고 굵게 */
+        .report-table th.report-group-start, .report-table td.report-group-start { border-left: 2px solid var(--ln3); }
+        /* 보험사별 테마 컬러 (톤 다운) */
+        .rp-g0 { --ic: #7e7ec9; --it: #e9e9f6; --is: #f5f5fb; --ik: #43439a; }
+        .rp-g1 { --ic: #d08a4e; --it: #f7ebe1; --is: #fbf6f1; --ik: #8a4f1c; }
+        .rp-g2 { --ic: #5f9e78; --it: #e4efe8; --is: #f2f7f4; --ik: #2f6b4a; }
+        .rp-g3 { --ic: #d97f9f; --it: #f9e9ef; --is: #fcf5f7; --ik: #a14568; }
+        .rp-g4 { --ic: #cf6b62; --it: #f7e6e4; --is: #fbf3f2; --ik: #9a3532; }
+        .rp-g5 { --ic: #5f8fc4; --it: #e4ecf5; --is: #f2f6fa; --ik: #2f5f94; }
+        .rp-g6 { --ic: #a94652; --it: #f0e0e2; --is: #f8f0f1; --ik: #7a2433; }
+        .rp-g7 { --ic: #5aa5a0; --it: #e3f0ef; --is: #f2f8f7; --ik: #2c6b67; }
+        .rp-g8 { --ic: #94a3b8; --it: #edeff3; --is: #f6f8f9; --ik: #475569; }
+        /* 본문 */
+        .report-table td.report-rep-name { text-align: center; vertical-align: middle; font-weight: 600; font-size: 14px; color: #1f2a44; border-bottom: 1px solid var(--ln2); }
+        .report-table td.report-row-label { text-align: center; font-size: 12px; font-weight: 400; color: #6b7280; }
+        .report-table td.rp-num { font-weight: 600; color: #1f2937; }
+        .report-table tr.rp-day td.rp-num { font-weight: 400; color: #6b7280; }
+        .report-table tr.report-cumulative td { border-bottom: 1px solid var(--ln2); }
+        .report-table td.report-group-total { background: #f6f6fc; }
+        .report-table tr.report-cumulative td.report-group-total:not(.report-dash) { color: #4b4b9e; }
+        .report-table tr td.rp-num.report-dash { color: #c4cad4; font-weight: 400; }
+        /* 누계 (대표 제외) - 민트 */
+        .report-table tr.report-grandtotal td { background: #e6f5f2; color: #0f5f57; font-weight: 700; border-bottom-color: #c9e6e0; }
+        .report-table tr.report-grandtotal td.report-row-label { color: #0f5f57; font-weight: 700; }
+        .report-table tr.report-grandtotal td.report-dash { color: #6fb3aa; font-weight: 500; }
+        /* 누계(전체) (대표 포함) - 앰버 */
+        .report-table tr.report-grandtotal-ceo td { background: #f8efd9; color: #6e5214; font-weight: 700; border-bottom-color: #ecdcb4; }
+        .report-table tr.report-grandtotal-ceo.report-hr-strong td { border-top: 2px solid #d9c18a; }
+        .report-table tr.report-grandtotal-ceo td.report-row-label { color: #6e5214; font-weight: 700; }
+        .report-table tr.report-grandtotal-ceo td.report-rep-name { font-size: 13px; }
+        .report-table tr.report-grandtotal-ceo td.report-dash { color: #c2a566; font-weight: 500; }
+        /* 표 맨 아랫줄은 바깥 테두리와 겹치지 않게 */
+        .report-table td.rp-nob, .report-table tr.rp-nob td { border-bottom: none; }
+        /* 표 복사(이미지) 시 바깥 테두리 */
+        .report-table.rp-capture { border: 1px solid #c3cad6; }
 
         /* 설계사 코드 검색: 플로팅 버튼 + 슬라이드 패널 (좁은 화면) / 우측 여백 고정 패널 (넓은 화면) */
         .agent-fab { position: fixed; right: 22px; bottom: 22px; z-index: 9000; display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-radius: 999px; border: none; cursor: pointer; background: var(--primary); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px -6px rgba(49,130,246,0.5); transition: transform .15s ease; }
@@ -1635,23 +1664,27 @@
 
         // 내용 유무와 무관하게 컬럼 너비가 항상 일정하게 유지되도록, 셀마다 직접 width를 지정
         // (colgroup만으로는 표 복사(html2canvas) 시 반영이 안 되는 경우가 있어 각 셀에 직접 지정)
-        const NAME_COL_W = 64, TYPE_COL_W = 48, DATA_COL_W = 77;
+        const NAME_COL_W = 72, TYPE_COL_W = 48, DATA_COL_W = 74;
         table.innerHTML = '';
+
+        // 보험사별 테마 컬러 클래스 (주황/초록/핑크/빨강/파랑/적갈색/청록/회색)
+        const INS_CLS = { '케이비': 'rp-g1', '디비': 'rp-g2', '흥국화재': 'rp-g3', '메리츠': 'rp-g4', '삼성화재': 'rp-g5', '롯데손보': 'rp-g6', '생명사': 'rp-g7', '기타': 'rp-g8' };
+        const insCls = g => INS_CLS[g] || (Object.keys(INS_CLS).find(k => g.indexOf(k) === 0 || k.indexOf(g) === 0) ? INS_CLS[Object.keys(INS_CLS).find(k => g.indexOf(k) === 0 || k.indexOf(g) === 0)] : 'rp-g8');
+        const chip = name => `<span class="rp-chip"><i></i>${escHtml(name)}</span>`;
 
         // 헤더 1행: 담당자/구분 + 전체 + 그룹명들 (각 2컬럼 병합)
         const thead = document.createElement('thead');
         const headRow1 = document.createElement('tr');
         headRow1.innerHTML = `
-            <th rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">담당자</th>
-            <th rowspan="2" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">구분</th>
-            <th colspan="2" class="report-group-total report-group-start" style="min-width:${DATA_COL_W * 2}px; width:${DATA_COL_W * 2}px;">전체</th>
-            ${groups.map(g => `<th colspan="2" class="report-group-start report-group-hdr" style="min-width:${DATA_COL_W * 2}px; width:${DATA_COL_W * 2}px;">${escHtml(g)}</th>`).join('')}
+            <th rowspan="2" class="rp-hn" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">담당자</th>
+            <th rowspan="2" class="rp-hn" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">구분</th>
+            <th colspan="2" class="rp-grp rp-g0 report-group-start" style="min-width:${DATA_COL_W * 2}px; width:${DATA_COL_W * 2}px;">${chip('전체')}</th>
+            ${groups.map(g => `<th colspan="2" class="rp-grp ${insCls(g)} report-group-start" style="min-width:${DATA_COL_W * 2}px; width:${DATA_COL_W * 2}px;">${chip(g)}</th>`).join('')}
         `;
         const headRow2 = document.createElement('tr');
-        headRow2.className = 'report-hr-strong';
         headRow2.innerHTML = `
-            <th class="report-group-start" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">보험료</th><th style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">환산</th>
-            ${groups.map(() => `<th class="report-group-start" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">보험료</th><th style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">환산</th>`).join('')}
+            <th class="rp-sub rp-g0 report-group-start" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">보험료</th><th class="rp-sub rp-g0" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">환산</th>
+            ${groups.map(g => `<th class="rp-sub ${insCls(g)} report-group-start" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">보험료</th><th class="rp-sub ${insCls(g)}" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">환산</th>`).join('')}
         `;
         thead.appendChild(headRow1);
         thead.appendChild(headRow2);
@@ -1663,10 +1696,9 @@
             const cells = [];
             function pushCell(v, extraClasses) {
                 const f = fmtMoney(v);
-                const classes = extraClasses.slice();
+                const classes = ['rp-num'].concat(extraClasses);
                 if (f.isDash) classes.push('report-dash');
-                const cls = classes.length ? ` class="${classes.join(' ')}"` : '';
-                cells.push(`<td${cls} style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">${f.text}</td>`);
+                cells.push(`<td class="${classes.join(' ')}" style="min-width:${DATA_COL_W}px; width:${DATA_COL_W}px;">${f.text}</td>`);
             }
             pushCell(bucket.total.premium, ['report-group-total', 'report-group-start']);
             pushCell(bucket.total.conv, ['report-group-total']);
@@ -1677,18 +1709,19 @@
             return cells.join('');
         }
 
+        // 표의 맨 아래 블록(바깥 테두리와 겹치지 않도록 아랫선 제거) 판별용
+        const lastBlock = includeCEO ? 'ceo' : 'grand';
+
         reps.forEach((rep, idx) => {
-            const altClass = (idx % 2 === 1) ? ' report-row-alt' : '';
-            const firstRowClass = (idx === 0) ? ' report-hr-strong' : '';
             const rowToday = document.createElement('tr');
-            rowToday.className = (altClass + firstRowClass).trim();
+            rowToday.className = 'rp-day';
             rowToday.innerHTML = `
                 <td class="report-rep-name" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">${escHtml(rep.name)}${rep.isCEO ? ' 👑' : ''}</td>
                 <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">당일</td>
                 ${buildCells(rep.today)}
             `;
             const rowCum = document.createElement('tr');
-            rowCum.className = ('report-cumulative' + altClass).trim();
+            rowCum.className = 'report-cumulative';
             rowCum.innerHTML = `
                 <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">누계</td>
                 ${buildCells(rep.cumulative)}
@@ -1697,16 +1730,17 @@
             tbody.appendChild(rowCum);
         });
 
-        // 그랜드 토탈 (전체 담당자 합계)
+        // 누계 (대표 제외 팀 합계) - 대표 포함 시에는 아래에 누계(전체) 행이 이어지므로 아랫선만 정리
+        const grandNoB = (lastBlock === 'grand' || lastBlock === 'ceo');
         const grandToday = document.createElement('tr');
-        grandToday.className = 'report-grandtotal report-hr-strong';
+        grandToday.className = 'report-grandtotal';
         grandToday.innerHTML = `
-            <td class="report-rep-name" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">누계</td>
+            <td class="report-rep-name${grandNoB ? ' rp-nob' : ''}" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">누계</td>
             <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">당일</td>
             ${buildCells(grand.today)}
         `;
         const grandCum = document.createElement('tr');
-        grandCum.className = 'report-grandtotal';
+        grandCum.className = 'report-grandtotal' + (grandNoB ? ' rp-nob' : '');
         grandCum.innerHTML = `
             <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">누계</td>
             ${buildCells(grand.cumulative)}
@@ -1714,17 +1748,17 @@
         tbody.appendChild(grandToday);
         tbody.appendChild(grandCum);
 
-        // 누계(대표): 대표 포함 체크 시에만 표시 - 대표를 포함한 전체(팀+대표) 합계
+        // 누계(전체): 대표 포함 체크 시에만 표시 - 대표를 포함한 전체(팀+대표) 합계
         if (includeCEO) {
             const ceoToday = document.createElement('tr');
             ceoToday.className = 'report-grandtotal-ceo report-hr-strong';
             ceoToday.innerHTML = `
-                <td class="report-rep-name" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">누계(전체)</td>
+                <td class="report-rep-name rp-nob" rowspan="2" style="min-width:${NAME_COL_W}px; width:${NAME_COL_W}px;">누계(전체)</td>
                 <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">당일</td>
                 ${buildCells(grandWithCEO.today)}
             `;
             const ceoCum = document.createElement('tr');
-            ceoCum.className = 'report-grandtotal-ceo';
+            ceoCum.className = 'report-grandtotal-ceo rp-nob';
             ceoCum.innerHTML = `
                 <td class="report-row-label" style="min-width:${TYPE_COL_W}px; width:${TYPE_COL_W}px;">누계</td>
                 ${buildCells(grandWithCEO.cumulative)}
@@ -1749,10 +1783,11 @@
         const dateOnly = (dailyReportData && dailyReportData.dateStr) ? dailyReportData.dateStr : '';
         const thead = table.querySelector('thead');
         const captionRow = document.createElement('tr');
-        captionRow.innerHTML = `<th colspan="${totalCols}" style="background:#ffffff; font-size:16px; padding:12px; text-align:center; border:none;">
-            <span style="color:#166534; font-weight:800;">인포유금융서비스 미래전략사업단 일일실적</span>
-            <span style="color:#dc2626; font-weight:800;"> (${escHtml(dateOnly)})</span>
+        captionRow.innerHTML = `<th colspan="${totalCols}" style="background:#ffffff; font-size:18px; height:auto; padding:16px 12px 14px; text-align:center; border:none;">
+            <span style="color:#1f2a44; font-weight:700;">인포유금융서비스 미래전략사업단 일일실적</span>
+            <span style="color:#0e8f86; font-weight:700;"> (${escHtml(dateOnly)})</span>
         </th>`;
+        table.classList.add('rp-capture');
         thead.insertBefore(captionRow, thead.firstChild);
 
         try {
@@ -1778,6 +1813,7 @@
             alert('복사에 실패했습니다. 브라우저 클립보드 권한을 확인해주세요.');
         } finally {
             captionRow.remove();
+            table.classList.remove('rp-capture');
         }
     }
 
